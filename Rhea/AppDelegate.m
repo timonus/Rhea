@@ -835,7 +835,7 @@ static BOOL _isFileExtensionForTextFile(NSString *const extension) {
             } else {
                 NSAlert *const alert = [NSAlert new];
                 alert.messageText = @"Couldn't create text link";
-                alert.informativeText = text;
+                alert.informativeText = [text substringToIndex:MIN(text.length, 200)];
                 [alert runModal];
             }
         });
