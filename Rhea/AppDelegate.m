@@ -254,7 +254,15 @@ static const NSUInteger kRHEARecentActionsMaxCountKey = 10;
     launchAtLoginItem.state = [self isLaunchAtLoginEnabled] ? NSControlStateValueOn : NSControlStateValueOff;
     [menu addItem:launchAtLoginItem];
 
-    [menu addItem:[[NSMenuItem alloc] initWithTitle:@"Quit" action:@selector(terminate:) keyEquivalent:@"q"]];
+    NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:@"Quit"
+                                                      action:@selector(quitApp:)
+                                               keyEquivalent:@"q"];
+    quitItem.target = self;
+    [menu addItem:quitItem];
+}
+
+- (void)quitApp:(id)sender {
+    [NSApp terminate:sender];
 }
 
 - (void)authenticateDropboxMenuItemClicked:(id)sender
